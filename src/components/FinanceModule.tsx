@@ -250,6 +250,31 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
     });
   };
 
+  const handleClearFutureSynced = () => {
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const toRemove = data.transactions.filter(
+      (t) => t.id.startsWith("tx-sync-") && t.date >= todayStr
+    );
+    if (toRemove.length === 0) {
+      alert("No future synced transactions found.");
+      return;
+    }
+    const removeSum = toRemove.reduce((s, t) => s + t.amount, 0);
+    onUpdate({
+      ...data,
+      accounts: data.accounts.map((acc) =>
+        acc.id === "kbank-2"
+          ? { ...acc, balance: Math.round((acc.balance - removeSum) * 100) / 100 }
+          : acc
+      ),
+      transactions: data.transactions.filter(
+        (t) => !(t.id.startsWith("tx-sync-") && t.date >= todayStr)
+      ),
+    });
+    alert(`Removed ${toRemove.length} future synced items (-฿${removeSum.toLocaleString()} from KBANK 2)`);
+  };
+
   const getAccountName = (id?: AccountId) =>
     data.accounts.find((a) => a.id === id)?.shortName || id || "";
 
@@ -622,9 +647,18 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
 
       {/* Recent Transactions */}
       <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
-        <h3 className="text-base font-semibold text-[#003844] mb-3">
-          Recent Transactions
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 className="text-base font-semibold text-[#003844]">
+            Recent Transactions
+          </h3>
+          <button
+            type="button"
+            onClick={handleClearFutureSynced}
+            className="px-3 py-1.5 rounded-lg bg-[#6B2737] text-white text-xs font-medium hover:opacity-90 transition-opacity"
+          >
+            Clear Future Synced Income
+          </button>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead>
