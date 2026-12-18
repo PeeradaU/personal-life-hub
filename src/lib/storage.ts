@@ -74,10 +74,10 @@ export const DEFAULT_INCOME_GROUPS: CategoryGroup[] = [
 
 export const INITIAL_HUB_DATA: HubData = {
   accounts: [
-    { id: "kbank-1", name: "KBank (Account 1 - Spending)", shortName: "KBANK 1", balance: 24500, type: "bank" },
-    { id: "kbank-2", name: "KBank (Account 2 - Reserve)", shortName: "KBANK 2", balance: 35000, type: "bank" },
-    { id: "krungsri", name: "Krungsri (Salary / General)", shortName: "KRUNGSRI", balance: 18200, type: "bank" },
-    { id: "kept", name: "KEPT (Savings)", shortName: "KEPT", balance: 62000, type: "savings" },
+    { id: "kbank-1", name: "KBank 1 (House Expenses)", shortName: "KBANK 1", balance: 7962.39, type: "bank" },
+    { id: "kbank-2", name: "KBank 2 (Personal)", shortName: "KBANK 2", balance: 6453.87, type: "bank" },
+    { id: "krungsri", name: "Krungsri (Mom's Account)", shortName: "KRUNGSRI", balance: 54673.31, type: "bank" },
+    { id: "kept", name: "KEPT (Savings)", shortName: "KEPT", balance: 193058.81, type: "savings" },
     { id: "dime", name: "Dime (Investment)", shortName: "DIME", balance: 85000, type: "investment" },
     { id: "external", name: "External / Gold", shortName: "EXTERNAL", balance: 40000, type: "investment" },
   ],
