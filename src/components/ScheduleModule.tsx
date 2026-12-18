@@ -90,10 +90,20 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
   };
 
   const handleSyncOldTeaching = () => {
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const nowTimeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
     const newTxList: Transaction[] = [];
     let totalAdded = 0;
 
     data.events.forEach((ev) => {
+      // Only recognize income for classes that have already finished
+      const hasFinished =
+        ev.date < todayStr ||
+        (ev.date === todayStr && (!ev.endTime || ev.endTime <= nowTimeStr));
+      if (!hasFinished) return;
+
       const amt = detectTutoringRule(ev.people, ev.title);
       if (amt === null) return;
 
