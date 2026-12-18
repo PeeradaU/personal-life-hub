@@ -84,8 +84,57 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
     const combined = `${peopleStr} ${titleStr}`.toLowerCase();
     if (/\b2k\b/i.test(combined)) return 1200;
     if (/\b2m\b/i.test(combined)) return 1000;
-    if (/\b(aii|mj|leo|fifa)\b/i.test(combined)) return 600;
+    if (/\b(aii|fifa)\b/i.test(combined)) return 600;
+    if (/\bleo\b/i.test(combined)) return 500;
     return null;
+  };
+
+  const handleSyncOldTeaching = () => {
+    const newTxList: Transaction[] = [];
+    let totalAdded = 0;
+
+    data.events.forEach((ev) => {
+      const amt = detectTutoringRule(ev.people, ev.title);
+      if (amt === null) return;
+
+      const expectedNote = `${ev.title}${ev.people !== "-" ? ` (${ev.people})` : ""}`;
+      const alreadyExists = data.transactions.some(
+        (tx) =>
+          tx.type === "income" &&
+          tx.date === ev.date &&
+          tx.note === expectedNote
+      );
+
+      if (!alreadyExists) {
+        newTxList.push({
+          id: `tx-sync-${ev.id}-${Date.now()}`,
+          date: ev.date,
+          type: "income",
+          amount: amt,
+          accountId: "kbank-2",
+          mainCategory: "Side Hustle & Teaching",
+          category: "Tutoring / Teaching",
+          note: expectedNote,
+        });
+        totalAdded += amt;
+      }
+    });
+
+    if (newTxList.length === 0) {
+      alert("All matching old teaching events are already synced!");
+      return;
+    }
+
+    onUpdate({
+      ...data,
+      accounts: data.accounts.map((acc) =>
+        acc.id === "kbank-2"
+          ? { ...acc, balance: acc.balance + totalAdded }
+          : acc
+      ),
+      transactions: [...newTxList, ...data.transactions],
+    });
+    alert(`Synced ${newTxList.length} teaching events (+฿${totalAdded.toLocaleString()} to KBANK 2)`);
   };
 
   const year = currentMonth.getFullYear();
@@ -394,6 +443,14 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleSyncOldTeaching}
+            className="px-3 py-1.5 rounded-lg bg-[#FFE0B5] text-[#003844] text-xs font-semibold border border-[#003844]/20 hover:bg-[#FFE0B5]/80 transition-colors"
+            title="Sync old teaching events (Aii, Fifa, Leo, 2K, 2M) to KBANK 2"
+          >
+            Sync Old Teaching Income
+          </button>
           <button
             type="button"
             onClick={() => setCurrentMonth(new Date(year, month - 1, 1))}
