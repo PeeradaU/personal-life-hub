@@ -72,6 +72,9 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
     return d.toISOString().slice(0, 10);
   });
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editScope, setEditScope] = useState<"single" | "series">("single");
+  const [origTitle, setOrigTitle] = useState("");
+  const [origCategory, setOrigCategory] = useState<ScheduleCategory>("work");
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -119,6 +122,9 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
 
   const handleEditEvent = (ev: ScheduleEvent) => {
     setEditingId(ev.id);
+    setEditScope("single");
+    setOrigTitle(ev.title);
+    setOrigCategory(ev.category);
     setTitle(ev.title);
     setDate(ev.date);
     setCategory(ev.category);
@@ -175,7 +181,24 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                     }
                   : ev
               );
-            } else {
+            } else if (editScope === "series") {
+        onUpdate({
+          ...data,
+          events: data.events.map((ev) =>
+            ev.title === origTitle && ev.category === origCategory
+              ? {
+                  ...ev,
+                  title: title.trim(),
+                  startTime: noTime ? "" : startTime,
+                  endTime: noTime ? "" : endTime,
+                  category,
+                  people: people.trim() || "-",
+                  details: details.trim() || "-",
+                }
+              : ev
+          ),
+        });
+      } else {
               restEvents.push({
                 id: `ev-${Date.now()}-${idx}`,
                 title: title.trim(),
@@ -192,6 +215,23 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
           idx++;
         }
         onUpdate({ ...data, events: [...updatedEvents, ...restEvents] });
+      } else if (editScope === "series") {
+        onUpdate({
+          ...data,
+          events: data.events.map((ev) =>
+            ev.title === origTitle && ev.category === origCategory
+              ? {
+                  ...ev,
+                  title: title.trim(),
+                  startTime: noTime ? "" : startTime,
+                  endTime: noTime ? "" : endTime,
+                  category,
+                  people: people.trim() || "-",
+                  details: details.trim() || "-",
+                }
+              : ev
+          ),
+        });
       } else {
         onUpdate({
           ...data,
@@ -506,6 +546,35 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
               {editingId ? "Edit Schedule" : "Add Schedule / Appointment"}
             </h3>
             <form onSubmit={handleAddEvent} className="space-y-3">
+              {editingId && (
+                <div className="p-2.5 rounded-xl bg-[#FFE0B5]/40 border border-[#003844]/20 space-y-1.5">
+                  <div className="text-[11px] font-semibold text-[#003844]">
+                    Edit Scope:
+                  </div>
+                  <div className="flex gap-3 text-xs text-[#003844]">
+                    <label className="flex items-center gap-1.5 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="editScope"
+                        checked={editScope === "single"}
+                        onChange={() => setEditScope("single")}
+                        className="text-[#003844]"
+                      />
+                      This event only
+                    </label>
+                    <label className="flex items-center gap-1.5 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="editScope"
+                        checked={editScope === "series"}
+                        onChange={() => setEditScope("series")}
+                        className="text-[#003844]"
+                      />
+                      All matching series
+                    </label>
+                  </div>
+                </div>
+              )}
               <div>
                 <label className="block text-xs text-[#767B91] mb-1">Event Title</label>
                 <input

@@ -7,12 +7,14 @@ import { syncLoadHubData, syncSaveHubData } from "@/lib/supabase";
 import FinanceModule from "@/components/FinanceModule";
 import ScheduleModule from "@/components/ScheduleModule";
 import TodoModule from "@/components/TodoModule";
-import { Wallet, CalendarDays, CheckSquare, RotateCcw, Cloud, HardDrive } from "lucide-react";
+import { Wallet, CalendarDays, CheckSquare, RotateCcw, Cloud, HardDrive, Undo2, Redo2 } from "lucide-react";
 
 type ActiveTab = "finance" | "schedule" | "todo";
 
 export default function HomePage() {
   const [data, setData] = useState<HubData>(INITIAL_HUB_DATA);
+  const [past, setPast] = useState<HubData[]>([]);
+  const [future, setFuture] = useState<HubData[]>([]);
   const [mounted, setMounted] = useState(false);
   const [syncSource, setSyncSource] = useState<"cloud" | "local">("local");
   const [activeTab, setActiveTab] = useState<ActiveTab>("finance");
@@ -26,12 +28,34 @@ export default function HomePage() {
   }, []);
 
   const handleUpdate = (next: HubData) => {
+    setPast((prev) => [...prev.slice(-29), data]);
+    setFuture([]);
+    setData(next);
+    syncSaveHubData(next);
+  };
+
+  const handleUndo = () => {
+    if (past.length === 0) return;
+    const previous = past[past.length - 1];
+    setPast((prev) => prev.slice(0, -1));
+    setFuture((prev) => [data, ...prev]);
+    setData(previous);
+    syncSaveHubData(previous);
+  };
+
+  const handleRedo = () => {
+    if (future.length === 0) return;
+    const next = future[0];
+    setFuture((prev) => prev.slice(1));
+    setPast((prev) => [...prev, data]);
     setData(next);
     syncSaveHubData(next);
   };
 
   const handleReset = () => {
     if (confirm("Reset all data back to the default sample data?")) {
+      setPast((prev) => [...prev.slice(-29), data]);
+      setFuture([]);
       setData(INITIAL_HUB_DATA);
       syncSaveHubData(INITIAL_HUB_DATA);
     }
@@ -105,6 +129,26 @@ export default function HomePage() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 bg-[#F7F0F0] p-1 rounded-lg border border-[#003844]/20">
+              <button
+                type="button"
+                onClick={handleUndo}
+                disabled={past.length === 0}
+                className="p-1.5 rounded-md text-[#003844] hover:bg-[#FFE0B5]/60 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                title="Undo"
+              >
+                <Undo2 className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleRedo}
+                disabled={future.length === 0}
+                className="p-1.5 rounded-md text-[#003844] hover:bg-[#FFE0B5]/60 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                title="Redo"
+              >
+                <Redo2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
             <span
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
                 syncSource === "cloud"
