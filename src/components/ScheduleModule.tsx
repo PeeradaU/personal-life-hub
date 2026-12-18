@@ -146,23 +146,71 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
     if (!title.trim()) return;
 
     if (editingId) {
-      onUpdate({
-        ...data,
-        events: data.events.map((ev) =>
-          ev.id === editingId
-            ? {
-                ...ev,
+      if (isRecurring && repeatDays.length > 0 && repeatUntil >= date) {
+        const restEvents: ScheduleEvent[] = [];
+        const cur = new Date(`${date}T00:00:00`);
+        const end = new Date(`${repeatUntil}T00:00:00`);
+        let idx = 0;
+        let firstUpdated = false;
+        let updatedEvents = [...data.events];
+        while (cur <= end && idx < 365) {
+          if (repeatDays.includes(cur.getDay())) {
+            const y = cur.getFullYear();
+            const m = String(cur.getMonth() + 1).padStart(2, "0");
+            const d = String(cur.getDate()).padStart(2, "0");
+            const dStr = `${y}-${m}-${d}`;
+            if (!firstUpdated) {
+              firstUpdated = true;
+              updatedEvents = updatedEvents.map((ev) =>
+                ev.id === editingId
+                  ? {
+                      ...ev,
+                      title: title.trim(),
+                      date: dStr,
+                      startTime: noTime ? "" : startTime,
+                      endTime: noTime ? "" : endTime,
+                      category,
+                      people: people.trim() || "-",
+                      details: details.trim() || "-",
+                    }
+                  : ev
+              );
+            } else {
+              restEvents.push({
+                id: `ev-${Date.now()}-${idx}`,
                 title: title.trim(),
-                date,
+                date: dStr,
                 startTime: noTime ? "" : startTime,
                 endTime: noTime ? "" : endTime,
                 category,
                 people: people.trim() || "-",
                 details: details.trim() || "-",
-              }
-            : ev
-        ),
-      });
+              });
+            }
+          }
+          cur.setDate(cur.getDate() + 1);
+          idx++;
+        }
+        onUpdate({ ...data, events: [...updatedEvents, ...restEvents] });
+      } else {
+        onUpdate({
+          ...data,
+          events: data.events.map((ev) =>
+            ev.id === editingId
+              ? {
+                  ...ev,
+                  title: title.trim(),
+                  date,
+                  startTime: noTime ? "" : startTime,
+                  endTime: noTime ? "" : endTime,
+                  category,
+                  people: people.trim() || "-",
+                  details: details.trim() || "-",
+                }
+              : ev
+          ),
+        });
+      }
       setSelectedDate(date);
       handleCancelEdit();
       return;
