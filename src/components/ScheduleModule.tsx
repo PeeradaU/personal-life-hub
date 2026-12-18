@@ -59,6 +59,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("10:30");
+  const [noTime, setNoTime] = useState(false);
   const [category, setCategory] = useState<ScheduleCategory>("work");
   const [people, setPeople] = useState("");
   const [details, setDetails] = useState("");
@@ -133,8 +134,8 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
             id: `ev-${Date.now()}-${idx}`,
             title: title.trim(),
             date: `${y}-${m}-${d}`,
-            startTime,
-            endTime,
+            startTime: noTime ? "" : startTime,
+            endTime: noTime ? "" : endTime,
             category,
             people: people.trim() || "-",
             details: details.trim() || "-",
@@ -148,8 +149,8 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
         id: `ev-${Date.now()}`,
         title: title.trim(),
         date,
-        startTime,
-        endTime,
+        startTime: noTime ? "" : startTime,
+        endTime: noTime ? "" : endTime,
         category,
         people: people.trim() || "-",
         details: details.trim() || "-",
@@ -291,7 +292,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                           CATEGORY_CONFIG[ev.category].badgeClass
                         }`}
                       >
-                        {ev.startTime} {ev.title}
+                        {ev.startTime ? `${ev.startTime} ` : ""}{ev.title}
                       </div>
                     ))}
                     {dayEvents.length > 2 && (
@@ -353,7 +354,9 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                       <div className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 shrink-0" />
                         <span>
-                          {ev.startTime} - {ev.endTime}
+                          {ev.startTime
+                            ? `${ev.startTime} - ${ev.endTime}`
+                            : "All Day / No specific time"}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -430,25 +433,39 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block text-xs text-[#767B91] mb-1">Start Time</label>
+              <div className="space-y-2">
+                <label className="flex items-center gap-2 text-xs font-medium text-[#003844] cursor-pointer">
                   <input
-                    type="time"
-                    value={startTime}
-                    onChange={(e) => setStartTime(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
+                    type="checkbox"
+                    checked={noTime}
+                    onChange={(e) => setNoTime(e.target.checked)}
+                    className="rounded border-[#767B91] text-[#003844]"
                   />
-                </div>
-                <div>
-                  <label className="block text-xs text-[#767B91] mb-1">End Time</label>
-                  <input
-                    type="time"
-                    value={endTime}
-                    onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
-                  />
-                </div>
+                  All Day / No specific time
+                </label>
+
+                {!noTime && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-xs text-[#767B91] mb-1">Start Time</label>
+                      <input
+                        type="time"
+                        value={startTime}
+                        onChange={(e) => setStartTime(e.target.value)}
+                        className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-[#767B91] mb-1">End Time</label>
+                      <input
+                        type="time"
+                        value={endTime}
+                        onChange={(e) => setEndTime(e.target.value)}
+                        className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Recurring Toggle */}
