@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { HubData, ScheduleCategory, ScheduleEvent } from "@/types/hub";
+import { AccountId, HubData, ScheduleCategory, ScheduleEvent, Transaction } from "@/types/hub";
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -75,6 +75,18 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
   const [editScope, setEditScope] = useState<"single" | "series">("single");
   const [origTitle, setOrigTitle] = useState("");
   const [origCategory, setOrigCategory] = useState<ScheduleCategory>("work");
+  const [linkFinance, setLinkFinance] = useState(false);
+  const [linkAmount, setLinkAmount] = useState("");
+  const [linkAccountId, setLinkAccountId] = useState<AccountId>("kbank-2");
+
+  // Auto-detect tutoring fee rules from people or title
+  const detectTutoringRule = (peopleStr: string, titleStr: string) => {
+    const combined = `${peopleStr} ${titleStr}`.toLowerCase();
+    if (/\b2k\b/i.test(combined)) return 1200;
+    if (/\b2m\b/i.test(combined)) return 1000;
+    if (/\b(aii|mj|leo|fifa)\b/i.test(combined)) return 600;
+    return null;
+  };
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -296,14 +308,42 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
 
     if (newEvents.length === 0) return;
 
+    let nextTransactions = [...data.transactions];
+    let nextAccounts = [...data.accounts];
+
+    const parsedAmount = parseFloat(linkAmount);
+    if (linkFinance && !isNaN(parsedAmount) && parsedAmount > 0) {
+      const createdTx: Transaction[] = newEvents.map((ev, i) => ({
+        id: `tx-ev-${Date.now()}-${i}`,
+        date: ev.date,
+        type: "income",
+        amount: parsedAmount,
+        accountId: linkAccountId,
+        mainCategory: "Side Hustle & Teaching",
+        category: "Tutoring / Teaching",
+        note: `${ev.title}${ev.people !== "-" ? ` (${ev.people})` : ""}`,
+      }));
+      const totalAdded = parsedAmount * newEvents.length;
+      nextTransactions = [...createdTx, ...nextTransactions];
+      nextAccounts = nextAccounts.map((acc) =>
+        acc.id === linkAccountId
+          ? { ...acc, balance: acc.balance + totalAdded }
+          : acc
+      );
+    }
+
     onUpdate({
       ...data,
+      accounts: nextAccounts,
+      transactions: nextTransactions,
       events: [...data.events, ...newEvents],
     });
     setSelectedDate(newEvents[0].date);
     setTitle("");
     setPeople("");
     setDetails("");
+    setLinkFinance(false);
+    setLinkAmount("");
   };
 
   const handleDeleteEvent = (id: string) => {
@@ -699,11 +739,71 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                 <input
                   type="text"
                   value={people}
-                  onChange={(e) => setPeople(e.target.value)}
-                  placeholder="e.g., Prof. Somchai, Client..."
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setPeople(val);
+                    const autoAmt = detectTutoringRule(val, title);
+                    if (autoAmt !== null) {
+                      setLinkFinance(true);
+                      setLinkAmount(String(autoAmt));
+                      setLinkAccountId("kbank-2");
+                    }
+                  }}
+                  placeholder="e.g., Aii, MJ, Leo, Fifa, 2K, 2M..."
                   className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                 />
               </div>
+
+              {/* Link to Finance (Auto Income) */}
+              {!editingId && (
+                <div className="p-3 rounded-xl bg-[#FFE0B5]/35 border border-[#003844]/20 space-y-2">
+                  <label className="flex items-center gap-2 text-xs font-medium text-[#003844] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={linkFinance}
+                      onChange={(e) => setLinkFinance(e.target.checked)}
+                      className="rounded border-[#767B91] text-[#003844]"
+                    />
+                    Auto-add Income to Finance
+                  </label>
+                  {linkFinance && (
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <div>
+                        <label className="block text-[11px] text-[#767B91] mb-1">
+                          Amount (THB)
+                        </label>
+                        <input
+                          type="number"
+                          min="1"
+                          step="any"
+                          value={linkAmount}
+                          onChange={(e) => setLinkAmount(e.target.value)}
+                          placeholder="600"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-[#767B91] bg-white text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] text-[#767B91] mb-1">
+                          To Account
+                        </label>
+                        <select
+                          value={linkAccountId}
+                          onChange={(e) =>
+                            setLinkAccountId(e.target.value as AccountId)
+                          }
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-[#767B91] bg-white text-xs"
+                        >
+                          {data.accounts.map((a) => (
+                            <option key={a.id} value={a.id}>
+                              {a.shortName}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs text-[#767B91] mb-1">Details</label>
