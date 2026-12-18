@@ -257,18 +257,18 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
     <div className="space-y-6">
       {/* Top Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-[#95ced5] shadow-xs">
-          <div className="flex items-center justify-between text-[#979b91] text-sm mb-2">
+        <div className="bg-white rounded-2xl p-5 border border-[#767B91] shadow-xs">
+          <div className="flex items-center justify-between text-[#767B91] text-sm mb-2">
             <span>Total Net Worth</span>
-            <Wallet className="w-4 h-4 text-[#4f999e]" />
+            <Wallet className="w-4 h-4 text-[#003844]" />
           </div>
-          <div className="text-2xl font-bold text-[#13434a]">
+          <div className="text-2xl font-bold text-[#003844]">
             ฿{totalBalance.toLocaleString()}
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-[#95ced5] shadow-xs">
-          <div className="flex items-center justify-between text-[#979b91] text-sm mb-2">
+        <div className="bg-white rounded-2xl p-5 border border-[#767B91] shadow-xs">
+          <div className="flex items-center justify-between text-[#767B91] text-sm mb-2">
             <span>Total Income</span>
             <ArrowDownLeft className="w-4 h-4 text-emerald-600" />
           </div>
@@ -277,8 +277,8 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-[#95ced5] shadow-xs">
-          <div className="flex items-center justify-between text-[#979b91] text-sm mb-2">
+        <div className="bg-white rounded-2xl p-5 border border-[#767B91] shadow-xs">
+          <div className="flex items-center justify-between text-[#767B91] text-sm mb-2">
             <span>Total Expenses</span>
             <ArrowUpRight className="w-4 h-4 text-rose-500" />
           </div>
@@ -287,32 +287,32 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-[#95ced5] shadow-xs">
-          <div className="flex items-center justify-between text-[#979b91] text-sm mb-2">
+        <div className="bg-white rounded-2xl p-5 border border-[#767B91] shadow-xs">
+          <div className="flex items-center justify-between text-[#767B91] text-sm mb-2">
             <span>Investment Portfolio</span>
-            <TrendingUp className="w-4 h-4 text-[#4f999e]" />
+            <TrendingUp className="w-4 h-4 text-[#003844]" />
           </div>
-          <div className="text-2xl font-bold text-[#13434a]">
+          <div className="text-2xl font-bold text-[#003844]">
             ฿{investmentSummary.totalInv.toLocaleString()}
           </div>
         </div>
       </div>
 
       {/* Account Balances */}
-      <div className="bg-white rounded-2xl p-5 border border-[#95ced5]">
-        <h3 className="text-sm font-semibold text-[#13434a] mb-3">
+      <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
+        <h3 className="text-sm font-semibold text-[#003844] mb-3">
           Account Balances
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {data.accounts.map((acc) => (
             <div
               key={acc.id}
-              className="rounded-xl p-3 bg-[#f7f4ea] border border-[#95ced5]/60"
+              className="rounded-xl p-3 bg-[#F7F0F0] border border-[#767B91]/60"
             >
-              <div className="text-xs font-medium text-[#979b91] truncate">
+              <div className="text-xs font-medium text-[#767B91] truncate">
                 {acc.name}
               </div>
-              <div className="text-lg font-bold text-[#13434a] mt-1">
+              <div className="text-lg font-bold text-[#003844] mt-1">
                 ฿{acc.balance.toLocaleString()}
               </div>
             </div>
@@ -322,14 +322,14 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Add Transaction Form */}
-        <div className="lg:col-span-5 bg-white rounded-2xl p-5 border border-[#95ced5]">
-          <h3 className="text-base font-semibold text-[#13434a] mb-4 flex items-center gap-2">
-            <Plus className="w-4 h-4 text-[#4f999e]" />
+        <div className="lg:col-span-5 bg-white rounded-2xl p-5 border border-[#767B91]">
+          <h3 className="text-base font-semibold text-[#003844] mb-4 flex items-center gap-2">
+            <Plus className="w-4 h-4 text-[#003844]" />
             New Transaction
           </h3>
 
           {/* Type Tabs */}
-          <div className="grid grid-cols-4 gap-1.5 p-1 bg-[#f7f4ea] rounded-xl border border-[#95ced5]/60 mb-4">
+          <div className="grid grid-cols-4 gap-1.5 p-1 bg-[#F7F0F0] rounded-xl border border-[#767B91]/60 mb-4">
             {(
               [
                 { id: "expense", label: "Expense" },
@@ -344,8 +344,8 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                 onClick={() => handleTypeChange(tab.id)}
                 className={`py-2 text-xs font-medium rounded-lg transition-colors ${
                   type === tab.id
-                    ? "bg-[#4f999e] text-white shadow-xs"
-                    : "text-[#13434a] hover:bg-[#95ced5]/30"
+                    ? "bg-[#003844] text-white shadow-xs"
+                    : "text-[#003844] hover:bg-[#767B91]/30"
                 }`}
               >
                 {tab.label}
@@ -356,7 +356,7 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-[#979b91] mb-1">Amount (THB)</label>
+                <label className="block text-xs text-[#767B91] mb-1">Amount (THB)</label>
                 <input
                   type="number"
                   required
@@ -365,17 +365,17 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0.00"
-                  className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm focus:outline-none focus:border-[#4f999e]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm focus:outline-none focus:border-[#003844]"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#979b91] mb-1">Date</label>
+                <label className="block text-xs text-[#767B91] mb-1">Date</label>
                 <input
                   type="date"
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm focus:outline-none focus:border-[#4f999e]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm focus:outline-none focus:border-[#003844]"
                 />
               </div>
             </div>
@@ -383,11 +383,11 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
             {type === "transfer" ? (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">From Account</label>
+                  <label className="block text-xs text-[#767B91] mb-1">From Account</label>
                   <select
                     value={accountId}
                     onChange={(e) => setAccountId(e.target.value as AccountId)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                   >
                     {data.accounts.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -397,11 +397,11 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">To Account</label>
+                  <label className="block text-xs text-[#767B91] mb-1">To Account</label>
                   <select
                     value={toAccountId}
                     onChange={(e) => setToAccountId(e.target.value as AccountId)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                   >
                     {data.accounts.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -413,11 +413,11 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
               </div>
             ) : (
               <div>
-                <label className="block text-xs text-[#979b91] mb-1">Account</label>
+                <label className="block text-xs text-[#767B91] mb-1">Account</label>
                 <select
                   value={accountId}
                   onChange={(e) => setAccountId(e.target.value as AccountId)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                 >
                   {data.accounts.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -432,13 +432,13 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
               <div className="space-y-2.5">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs text-[#979b91] mb-1">
+                    <label className="block text-xs text-[#767B91] mb-1">
                       Main Category
                     </label>
                     <select
                       value={mainCategory}
                       onChange={(e) => handleMainCategoryChange(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                     >
                       {currentGroups.map((g) => (
                         <option key={g.main} value={g.main}>
@@ -448,13 +448,13 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs text-[#979b91] mb-1">
+                    <label className="block text-xs text-[#767B91] mb-1">
                       Subcategory
                     </label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                     >
                       {activeSubCategories.map((sub) => (
                         <option key={sub} value={sub}>
@@ -471,12 +471,12 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                     value={newSubCategory}
                     onChange={(e) => setNewSubCategory(e.target.value)}
                     placeholder={`Add subcategory under "${mainCategory}"...`}
-                    className="flex-1 px-3 py-1.5 rounded-lg border border-[#95ced5]/60 text-xs bg-white"
+                    className="flex-1 px-3 py-1.5 rounded-lg border border-[#767B91]/60 text-xs bg-white"
                   />
                   <button
                     type="button"
                     onClick={handleAddSubCategory}
-                    className="px-3 py-1.5 rounded-lg bg-[#95ced5]/40 text-[#13434a] text-xs font-medium hover:bg-[#95ced5]/70"
+                    className="px-3 py-1.5 rounded-lg bg-[#767B91]/40 text-[#003844] text-xs font-medium hover:bg-[#767B91]/70"
                   >
                     + Add Sub
                   </button>
@@ -487,13 +487,13 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
             {type === "investment" && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">Asset Type</label>
+                  <label className="block text-xs text-[#767B91] mb-1">Asset Type</label>
                   <select
                     value={assetType}
                     onChange={(e) =>
                       setAssetType(e.target.value as InvestmentAssetType)
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                   >
                     {ASSET_TYPES.map((at) => (
                       <option key={at} value={at}>
@@ -503,7 +503,7 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">Platform</label>
+                  <label className="block text-xs text-[#767B91] mb-1">Platform</label>
                   <select
                     value={isDime ? "dime" : "external"}
                     onChange={(e) => {
@@ -511,7 +511,7 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                       setIsDime(d);
                       setAccountId(d ? "dime" : "external");
                     }}
-                    className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                   >
                     <option value="dime">Dime App</option>
                     <option value="external">External / Offline</option>
@@ -521,19 +521,19 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
             )}
 
             <div>
-              <label className="block text-xs text-[#979b91] mb-1">Note</label>
+              <label className="block text-xs text-[#767B91] mb-1">Note</label>
               <input
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Details, ticker symbol, or description..."
-                className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm focus:outline-none focus:border-[#4f999e]"
+                className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm focus:outline-none focus:border-[#003844]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-[#4f999e] hover:bg-[#13434a] text-white font-medium text-sm transition-colors"
+              className="w-full py-2.5 rounded-xl bg-[#003844] hover:bg-[#003844] text-white font-medium text-sm transition-colors"
             >
               Save Transaction
             </button>
@@ -543,19 +543,19 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
         {/* Summary Tables: Expense Ranking & Investment Allocation */}
         <div className="lg:col-span-7 space-y-6">
           {/* Expense Summary */}
-          <div className="bg-white rounded-2xl p-5 border border-[#95ced5]">
+          <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-semibold text-[#13434a] flex items-center gap-2">
-                <PieChart className="w-4 h-4 text-[#4f999e]" />
+              <h3 className="text-base font-semibold text-[#003844] flex items-center gap-2">
+                <PieChart className="w-4 h-4 text-[#003844]" />
                 Expense Breakdown (Highest First)
               </h3>
-              <span className="text-xs text-[#979b91]">
+              <span className="text-xs text-[#767B91]">
                 Total ฿{totalExpense.toLocaleString()}
               </span>
             </div>
 
             {expenseSummary.length === 0 ? (
-              <p className="text-sm text-[#979b91] py-4 text-center">
+              <p className="text-sm text-[#767B91] py-4 text-center">
                 No expenses recorded yet
               </p>
             ) : (
@@ -563,21 +563,21 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                 {expenseSummary.map((item) => (
                   <div key={item.category}>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="font-medium text-[#13434a]">
+                      <span className="font-medium text-[#003844]">
                         {item.category}
                         {item.mainCategory && (
-                          <span className="ml-1.5 text-[10px] text-[#979b91]">
+                          <span className="ml-1.5 text-[10px] text-[#767B91]">
                             ({item.mainCategory})
                           </span>
                         )}
                       </span>
-                      <span className="text-[#979b91]">
+                      <span className="text-[#767B91]">
                         ฿{item.total.toLocaleString()} ({item.percent.toFixed(1)}%)
                       </span>
                     </div>
-                    <div className="w-full h-2.5 bg-[#f7f4ea] rounded-full overflow-hidden border border-[#95ced5]/50">
+                    <div className="w-full h-2.5 bg-[#F7F0F0] rounded-full overflow-hidden border border-[#767B91]/50">
                       <div
-                        className="h-full bg-[#4f999e] rounded-full"
+                        className="h-full bg-[#003844] rounded-full"
                         style={{ width: `${Math.min(item.percent, 100)}%` }}
                       />
                     </div>
@@ -588,13 +588,13 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
           </div>
 
           {/* Investment Allocation */}
-          <div className="bg-white rounded-2xl p-5 border border-[#95ced5]">
+          <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-base font-semibold text-[#13434a] flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#4f999e]" />
+              <h3 className="text-base font-semibold text-[#003844] flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-[#003844]" />
                 Investment Allocation (Dime + External)
               </h3>
-              <div className="text-xs text-[#979b91] flex gap-3">
+              <div className="text-xs text-[#767B91] flex gap-3">
                 <span>Dime: ฿{investmentSummary.dimeTotal.toLocaleString()}</span>
                 <span>External: ฿{investmentSummary.externalTotal.toLocaleString()}</span>
               </div>
@@ -604,13 +604,13 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
               {investmentSummary.breakdown.map((item) => (
                 <div
                   key={item.asset}
-                  className="p-3 rounded-xl bg-[#95ced5]/20 border border-[#95ced5]"
+                  className="p-3 rounded-xl bg-[#767B91]/20 border border-[#767B91]"
                 >
-                  <div className="text-xs text-[#979b91]">{item.asset}</div>
-                  <div className="text-base font-bold text-[#13434a] mt-1">
+                  <div className="text-xs text-[#767B91]">{item.asset}</div>
+                  <div className="text-base font-bold text-[#003844] mt-1">
                     ฿{item.total.toLocaleString()}
                   </div>
-                  <div className="text-xs font-medium text-[#4f999e] mt-0.5">
+                  <div className="text-xs font-medium text-[#003844] mt-0.5">
                     {item.percent.toFixed(1)}%
                   </div>
                 </div>
@@ -621,14 +621,14 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
       </div>
 
       {/* Recent Transactions */}
-      <div className="bg-white rounded-2xl p-5 border border-[#95ced5]">
-        <h3 className="text-base font-semibold text-[#13434a] mb-3">
+      <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
+        <h3 className="text-base font-semibold text-[#003844] mb-3">
           Recent Transactions
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead>
-              <tr className="border-b border-[#95ced5]/50 text-xs text-[#979b91]">
+              <tr className="border-b border-[#767B91]/50 text-xs text-[#767B91]">
                 <th className="py-2 pr-3">Date</th>
                 <th className="py-2 pr-3">Type</th>
                 <th className="py-2 pr-3">Category / Asset</th>
@@ -638,10 +638,10 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                 <th className="py-2 w-8"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f7f4ea]">
+            <tbody className="divide-y divide-[#F7F0F0]">
               {data.transactions.map((tx) => (
-                <tr key={tx.id} className="hover:bg-[#f7f4ea]/60">
-                  <td className="py-2.5 pr-3 text-xs text-[#979b91] whitespace-nowrap">
+                <tr key={tx.id} className="hover:bg-[#F7F0F0]/60">
+                  <td className="py-2.5 pr-3 text-xs text-[#767B91] whitespace-nowrap">
                     {tx.date}
                   </td>
                   <td className="py-2.5 pr-3">
@@ -652,8 +652,8 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                           : tx.type === "expense"
                           ? "bg-rose-100 text-rose-800"
                           : tx.type === "transfer"
-                          ? "bg-[#95ced5]/40 text-[#13434a]"
-                          : "bg-[#f7f4ea] text-[#13434a] border border-[#95ced5]"
+                          ? "bg-[#767B91]/40 text-[#003844]"
+                          : "bg-[#F7F0F0] text-[#003844] border border-[#767B91]"
                       }`}
                     >
                       {tx.type === "transfer" && (
@@ -668,20 +668,20 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                         : "Invest"}
                     </span>
                   </td>
-                  <td className="py-2.5 pr-3 font-medium text-[#13434a]">
+                  <td className="py-2.5 pr-3 font-medium text-[#003844]">
                     {tx.category}
                     {tx.mainCategory && (
-                      <span className="ml-1.5 text-xs text-[#979b91] font-normal">
+                      <span className="ml-1.5 text-xs text-[#767B91] font-normal">
                         • {tx.mainCategory}
                       </span>
                     )}
                     {tx.assetType ? ` (${tx.assetType})` : ""}
                   </td>
-                  <td className="py-2.5 pr-3 text-xs text-[#979b91]">
+                  <td className="py-2.5 pr-3 text-xs text-[#767B91]">
                     {getAccountName(tx.accountId)}
                     {tx.toAccountId ? ` → ${getAccountName(tx.toAccountId)}` : ""}
                   </td>
-                  <td className="py-2.5 pr-3 text-xs text-[#979b91]">
+                  <td className="py-2.5 pr-3 text-xs text-[#767B91]">
                     {tx.note || "-"}
                   </td>
                   <td
@@ -690,7 +690,7 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                         ? "text-emerald-700"
                         : tx.type === "expense"
                         ? "text-rose-600"
-                        : "text-[#13434a]"
+                        : "text-[#003844]"
                     }`}
                   >
                     {tx.type === "income" ? "+" : tx.type === "expense" ? "-" : ""}
@@ -700,7 +700,7 @@ export default function FinanceModule({ data, onUpdate }: FinanceModuleProps) {
                     <button
                       type="button"
                       onClick={() => handleDeleteTx(tx)}
-                      className="p-1 text-[#979b91] hover:text-rose-600"
+                      className="p-1 text-[#767B91] hover:text-rose-600"
                       title="Delete transaction"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

@@ -183,15 +183,15 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
   return (
     <div className="space-y-6">
       {/* Legend & Filter */}
-      <div className="bg-white rounded-2xl p-4 border border-[#95ced5] flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl p-4 border border-[#767B91] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setFilterCat("all")}
             className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
               filterCat === "all"
-                ? "bg-[#4f999e] text-white border-[#4f999e]"
-                : "bg-[#f7f4ea] text-[#13434a] border-[#95ced5]/60"
+                ? "bg-[#003844] text-white border-[#003844]"
+                : "bg-[#F7F0F0] text-[#003844] border-[#767B91]/60"
             }`}
           >
             All
@@ -206,7 +206,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                 onClick={() => setFilterCat(cat)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
                   cfg.badgeClass
-                } ${active ? "ring-2 ring-[#4f999e]" : "opacity-85 hover:opacity-100"}`}
+                } ${active ? "ring-2 ring-[#003844]" : "opacity-85 hover:opacity-100"}`}
               >
                 <span className={`w-2 h-2 rounded-full ${cfg.dotClass}`} />
                 {cfg.label}
@@ -219,27 +219,27 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
           <button
             type="button"
             onClick={() => setCurrentMonth(new Date(year, month - 1, 1))}
-            className="p-1.5 rounded-lg border border-[#95ced5] hover:bg-[#f7f4ea]"
+            className="p-1.5 rounded-lg border border-[#767B91] hover:bg-[#F7F0F0]"
           >
-            <ChevronLeft className="w-4 h-4 text-[#13434a]" />
+            <ChevronLeft className="w-4 h-4 text-[#003844]" />
           </button>
-          <span className="text-sm font-semibold text-[#13434a] min-w-[140px] text-center">
+          <span className="text-sm font-semibold text-[#003844] min-w-[140px] text-center">
             {monthLabel}
           </span>
           <button
             type="button"
             onClick={() => setCurrentMonth(new Date(year, month + 1, 1))}
-            className="p-1.5 rounded-lg border border-[#95ced5] hover:bg-[#f7f4ea]"
+            className="p-1.5 rounded-lg border border-[#767B91] hover:bg-[#F7F0F0]"
           >
-            <ChevronRight className="w-4 h-4 text-[#13434a]" />
+            <ChevronRight className="w-4 h-4 text-[#003844]" />
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Calendar Grid */}
-        <div className="lg:col-span-8 bg-white rounded-2xl p-5 border border-[#95ced5]">
-          <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-[#979b91] mb-2">
+        <div className="lg:col-span-8 bg-white rounded-2xl p-5 border border-[#767B91]">
+          <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-[#767B91] mb-2">
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
               <div key={d} className="py-1">
                 {d}
@@ -253,7 +253,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                 return (
                   <div
                     key={`empty-${idx}`}
-                    className="min-h-[88px] rounded-xl bg-[#f7f4ea]/50"
+                    className="min-h-[88px] rounded-xl bg-[#F7F0F0]/50"
                   />
                 );
               }
@@ -276,11 +276,11 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                   }}
                   className={`min-h-[88px] p-1.5 rounded-xl border text-left flex flex-col transition-all ${
                     isSelected
-                      ? "border-[#4f999e] bg-[#95ced5]/25 ring-1 ring-[#4f999e]"
-                      : "border-[#95ced5]/40 bg-[#f7f4ea]/30 hover:bg-[#f7f4ea]"
+                      ? "border-[#003844] bg-[#767B91]/25 ring-1 ring-[#003844]"
+                      : "border-[#767B91]/40 bg-[#F7F0F0]/30 hover:bg-[#F7F0F0]"
                   }`}
                 >
-                  <span className="text-xs font-semibold text-[#13434a] mb-1">
+                  <span className="text-xs font-semibold text-[#003844] mb-1">
                     {dayNum}
                   </span>
                   <div className="space-y-1 w-full overflow-hidden">
@@ -295,7 +295,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                       </div>
                     ))}
                     {dayEvents.length > 2 && (
-                      <div className="text-[10px] text-[#979b91] pl-1">
+                      <div className="text-[10px] text-[#767B91] pl-1">
                         +{dayEvents.length - 2} more
                       </div>
                     )}
@@ -314,14 +314,14 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
         {/* Right Column: Selected Day Details + Add Form */}
         <div className="lg:col-span-4 space-y-6">
           {/* Selected Day Agenda */}
-          <div className="bg-white rounded-2xl p-5 border border-[#95ced5]">
-            <h3 className="text-sm font-semibold text-[#13434a] mb-3 flex items-center gap-2">
-              <CalendarIcon className="w-4 h-4 text-[#4f999e]" />
+          <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
+            <h3 className="text-sm font-semibold text-[#003844] mb-3 flex items-center gap-2">
+              <CalendarIcon className="w-4 h-4 text-[#003844]" />
               Agenda for {selectedDate}
             </h3>
 
             {selectedDayEvents.length === 0 && selectedDayDeadlines.length === 0 ? (
-              <p className="text-xs text-[#979b91] py-3">
+              <p className="text-xs text-[#767B91] py-3">
                 No events or deadlines scheduled for this day
               </p>
             ) : (
@@ -386,31 +386,31 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
           </div>
 
           {/* Add Event Form */}
-          <div className="bg-white rounded-2xl p-5 border border-[#95ced5]">
-            <h3 className="text-sm font-semibold text-[#13434a] mb-3 flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#4f999e]" />
+          <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
+            <h3 className="text-sm font-semibold text-[#003844] mb-3 flex items-center gap-2">
+              <Plus className="w-4 h-4 text-[#003844]" />
               Add Schedule / Appointment
             </h3>
             <form onSubmit={handleAddEvent} className="space-y-3">
               <div>
-                <label className="block text-xs text-[#979b91] mb-1">Event Title</label>
+                <label className="block text-xs text-[#767B91] mb-1">Event Title</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., Tutoring, Team Sync, Doctor..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm focus:outline-none focus:border-[#4f999e]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm focus:outline-none focus:border-[#003844]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">Category</label>
+                  <label className="block text-xs text-[#767B91] mb-1">Category</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as ScheduleCategory)}
-                    className="w-full px-2.5 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-xs"
+                    className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
                   >
                     <option value="study">Study (Gray)</option>
                     <option value="work">Main Work (Green)</option>
@@ -419,46 +419,46 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">Date</label>
+                  <label className="block text-xs text-[#767B91] mb-1">Date</label>
                   <input
                     type="date"
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-xs"
+                    className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">Start Time</label>
+                  <label className="block text-xs text-[#767B91] mb-1">Start Time</label>
                   <input
                     type="time"
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-xs"
+                    className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#979b91] mb-1">End Time</label>
+                  <label className="block text-xs text-[#767B91] mb-1">End Time</label>
                   <input
                     type="time"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-xs"
+                    className="w-full px-2.5 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-xs"
                   />
                 </div>
               </div>
 
               {/* Recurring Toggle */}
-              <div className="p-3 rounded-xl bg-[#f7f4ea]/60 border border-[#95ced5]/60 space-y-2.5">
-                <label className="flex items-center gap-2 text-xs font-medium text-[#13434a] cursor-pointer">
+              <div className="p-3 rounded-xl bg-[#F7F0F0]/60 border border-[#767B91]/60 space-y-2.5">
+                <label className="flex items-center gap-2 text-xs font-medium text-[#003844] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isRecurring}
                     onChange={(e) => setIsRecurring(e.target.checked)}
-                    className="rounded border-[#95ced5] text-[#4f999e]"
+                    className="rounded border-[#767B91] text-[#003844]"
                   />
                   Repeat Weekly (Batch Add)
                 </label>
@@ -476,8 +476,8 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                               onClick={() => toggleRepeatDay(dayIdx)}
                               className={`px-2 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
                                 active
-                                  ? "bg-[#4f999e] text-white border-[#4f999e]"
-                                  : "bg-white text-[#13434a] border-[#95ced5]"
+                                  ? "bg-[#003844] text-white border-[#003844]"
+                                  : "bg-white text-[#003844] border-[#767B91]"
                               }`}
                             >
                               {dayLabel}
@@ -487,7 +487,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                       )}
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#979b91] mb-1">
+                      <label className="block text-[11px] text-[#767B91] mb-1">
                         Repeat Until
                       </label>
                       <input
@@ -495,7 +495,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                         required={isRecurring}
                         value={repeatUntil}
                         onChange={(e) => setRepeatUntil(e.target.value)}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-[#95ced5] bg-white text-xs"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-[#767B91] bg-white text-xs"
                       />
                     </div>
                   </div>
@@ -503,30 +503,30 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
               </div>
 
               <div>
-                <label className="block text-xs text-[#979b91] mb-1">People Involved</label>
+                <label className="block text-xs text-[#767B91] mb-1">People Involved</label>
                 <input
                   type="text"
                   value={people}
                   onChange={(e) => setPeople(e.target.value)}
                   placeholder="e.g., Prof. Somchai, Client..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-[#979b91] mb-1">Details</label>
+                <label className="block text-xs text-[#767B91] mb-1">Details</label>
                 <textarea
                   rows={2}
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="Things to prepare or notes..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#95ced5] bg-[#f7f4ea]/40 text-sm"
+                  className="w-full px-3 py-2 rounded-xl border border-[#767B91] bg-[#F7F0F0]/40 text-sm"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#4f999e] hover:bg-[#13434a] text-white font-medium text-sm transition-colors"
+                className="w-full py-2.5 rounded-xl bg-[#003844] hover:bg-[#003844] text-white font-medium text-sm transition-colors"
               >
                 Add to Schedule
               </button>

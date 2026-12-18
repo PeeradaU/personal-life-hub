@@ -39,40 +39,40 @@ export default function HomePage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-[#f7f4ea] flex items-center justify-center text-[#979b91] text-sm">
+      <div className="min-h-screen bg-[#F7F0F0] flex items-center justify-center text-[#767B91] text-sm">
         Loading...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f4ea] text-[#13434a] flex flex-col">
+    <div className="min-h-screen bg-[#F7F0F0] text-[#003844] flex flex-col">
       {/* Top Navigation */}
-      <header className="bg-white/90 backdrop-blur-xs border-b border-[#95ced5] sticky top-0 z-20">
+      <header className="bg-white/95 backdrop-blur-xs border-b-2 border-[#003844]/20 sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#13434a] text-white flex items-center justify-center font-bold text-base shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-[#003844] text-[#FFE0B5] flex items-center justify-center font-bold text-base shadow-xs">
               P
             </div>
             <div>
-              <h1 className="text-base sm:text-lg font-bold text-[#13434a] leading-tight">
+              <h1 className="text-base sm:text-lg font-bold text-[#003844] leading-tight">
                 Personal Life Hub
               </h1>
-              <p className="text-xs text-[#979b91]">
+              <p className="text-xs text-[#767B91]">
                 Finance • Schedule • To-Do Hub
               </p>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <nav className="flex items-center gap-1.5 bg-[#f7f4ea] p-1 rounded-xl border border-[#95ced5]/60">
+          <nav className="flex items-center gap-1.5 bg-[#F7F0F0] p-1 rounded-xl border border-[#003844]/25">
             <button
               type="button"
               onClick={() => setActiveTab("finance")}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                 activeTab === "finance"
-                  ? "bg-[#4f999e] text-white shadow-xs"
-                  : "text-[#13434a] hover:bg-[#95ced5]/30"
+                  ? "bg-[#003844] text-white shadow-xs"
+                  : "text-[#003844] hover:bg-[#FFE0B5]/60"
               }`}
             >
               <Wallet className="w-4 h-4" />
@@ -83,8 +83,8 @@ export default function HomePage() {
               onClick={() => setActiveTab("schedule")}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                 activeTab === "schedule"
-                  ? "bg-[#4f999e] text-white shadow-xs"
-                  : "text-[#13434a] hover:bg-[#95ced5]/30"
+                  ? "bg-[#003844] text-white shadow-xs"
+                  : "text-[#003844] hover:bg-[#FFE0B5]/60"
               }`}
             >
               <CalendarDays className="w-4 h-4" />
@@ -95,8 +95,8 @@ export default function HomePage() {
               onClick={() => setActiveTab("todo")}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all ${
                 activeTab === "todo"
-                  ? "bg-[#4f999e] text-white shadow-xs"
-                  : "text-[#13434a] hover:bg-[#95ced5]/30"
+                  ? "bg-[#003844] text-white shadow-xs"
+                  : "text-[#003844] hover:bg-[#FFE0B5]/60"
               }`}
             >
               <CheckSquare className="w-4 h-4" />
@@ -108,8 +108,8 @@ export default function HomePage() {
             <span
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
                 syncSource === "cloud"
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-[#f7f4ea] text-[#979b91] border-[#95ced5]/60"
+                  ? "bg-[#FFE0B5]/50 text-[#003844] border-[#003844]/30"
+                  : "bg-[#F7F0F0] text-[#767B91] border-[#767B91]/40"
               }`}
             >
               {syncSource === "cloud" ? (
@@ -125,7 +125,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#979b91] hover:text-[#13434a] hover:bg-[#95ced5]/20 border border-transparent hover:border-[#95ced5] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#6B2737] hover:bg-[#FFE0B5]/50 border border-[#6B2737]/30 transition-colors"
               title="Reset sample data"
             >
               <RotateCcw className="w-3.5 h-3.5" />
