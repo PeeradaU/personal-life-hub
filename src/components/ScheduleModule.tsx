@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Trash2,
   FileText,
+  Pencil,
 } from "lucide-react";
 
 interface ScheduleModuleProps {
@@ -70,6 +71,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
     d.setMonth(d.getMonth() + 3);
     return d.toISOString().slice(0, 10);
   });
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -115,9 +117,56 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
     );
   };
 
+  const handleEditEvent = (ev: ScheduleEvent) => {
+    setEditingId(ev.id);
+    setTitle(ev.title);
+    setDate(ev.date);
+    setCategory(ev.category);
+    setPeople(ev.people === "-" ? "" : ev.people);
+    setDetails(ev.details === "-" ? "" : ev.details);
+    if (!ev.startTime) {
+      setNoTime(true);
+    } else {
+      setNoTime(false);
+      setStartTime(ev.startTime);
+      setEndTime(ev.endTime || "10:30");
+    }
+    setIsRecurring(false);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setTitle("");
+    setPeople("");
+    setDetails("");
+  };
+
   const handleAddEvent = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
+
+    if (editingId) {
+      onUpdate({
+        ...data,
+        events: data.events.map((ev) =>
+          ev.id === editingId
+            ? {
+                ...ev,
+                title: title.trim(),
+                date,
+                startTime: noTime ? "" : startTime,
+                endTime: noTime ? "" : endTime,
+                category,
+                people: people.trim() || "-",
+                details: details.trim() || "-",
+              }
+            : ev
+        ),
+      });
+      setSelectedDate(date);
+      handleCancelEdit();
+      return;
+    }
 
     const newEvents: ScheduleEvent[] = [];
 
@@ -341,14 +390,24 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                         </span>
                         <h4 className="text-sm font-bold">{ev.title}</h4>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteEvent(ev.id)}
-                        className="p-1 opacity-60 hover:opacity-100"
-                        title="Delete event"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleEditEvent(ev)}
+                          className="p-1 opacity-60 hover:opacity-100"
+                          title="Edit event"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteEvent(ev.id)}
+                          className="p-1 opacity-60 hover:opacity-100"
+                          title="Delete event"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                     <div className="mt-2 space-y-1 text-xs opacity-90">
                       <div className="flex items-center gap-1.5">
@@ -388,11 +447,15 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
             )}
           </div>
 
-          {/* Add Event Form */}
+          {/* Add / Edit Event Form */}
           <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
             <h3 className="text-sm font-semibold text-[#003844] mb-3 flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#003844]" />
-              Add Schedule / Appointment
+              {editingId ? (
+                <Pencil className="w-4 h-4 text-[#003844]" />
+              ) : (
+                <Plus className="w-4 h-4 text-[#003844]" />
+              )}
+              {editingId ? "Edit Schedule" : "Add Schedule / Appointment"}
             </h3>
             <form onSubmit={handleAddEvent} className="space-y-3">
               <div>
@@ -541,12 +604,23 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                 />
               </div>
 
-              <button
-                type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#003844] hover:bg-[#003844] text-white font-medium text-sm transition-colors"
-              >
-                Add to Schedule
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 rounded-xl bg-[#003844] hover:bg-[#003844] text-white font-medium text-sm transition-colors"
+                >
+                  {editingId ? "Save Changes" : "Add to Schedule"}
+                </button>
+                {editingId && (
+                  <button
+                    type="button"
+                    onClick={handleCancelEdit}
+                    className="px-4 py-2.5 rounded-xl border border-[#767B91] text-[#003844] font-medium text-sm hover:bg-[#F7F0F0]"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
             </form>
           </div>
         </div>

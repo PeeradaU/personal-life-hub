@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Calendar as CalendarIcon,
+  Pencil,
 } from "lucide-react";
 
 interface TodoModuleProps {
@@ -44,6 +45,7 @@ export default function TodoModule({ data, onUpdate }: TodoModuleProps) {
   );
   const [people, setPeople] = useState("");
   const [notes, setNotes] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -84,9 +86,49 @@ export default function TodoModule({ data, onUpdate }: TodoModuleProps) {
     [data.todos, selectedTodoId]
   );
 
+  const handleEditTodo = (td: TodoItem) => {
+    setEditingId(td.id);
+    setTitle(td.title);
+    setCategory(td.category);
+    setDeadline(td.deadline);
+    setDoDate(td.doDate);
+    setPeople(td.people || "");
+    setNotes(td.notes || "");
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setTitle("");
+    setPeople("");
+    setNotes("");
+  };
+
   const handleAddTodo = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
+
+    if (editingId) {
+      onUpdate({
+        ...data,
+        todos: data.todos.map((t) =>
+          t.id === editingId
+            ? {
+                ...t,
+                title: title.trim(),
+                category,
+                deadline,
+                doDate,
+                people: people.trim() || undefined,
+                notes: notes.trim(),
+              }
+            : t
+        ),
+      });
+      setSelectedTodoId(editingId);
+      handleCancelEdit();
+      return;
+    }
+
     const newTodo: TodoItem = {
       id: `td-${Date.now()}`,
       title: title.trim(),
@@ -385,17 +427,30 @@ export default function TodoModule({ data, onUpdate }: TodoModuleProps) {
                           </div>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDeleteTodo(td.id);
-                          }}
-                          className="p-1 text-[#767B91] hover:text-rose-600"
-                          title="Delete task"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleEditTodo(td);
+                            }}
+                            className="p-1 text-[#767B91] hover:text-[#003844]"
+                            title="Edit task"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteTodo(td.id);
+                            }}
+                            className="p-1 text-[#767B91] hover:text-rose-600"
+                            title="Delete task"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   );
@@ -404,11 +459,15 @@ export default function TodoModule({ data, onUpdate }: TodoModuleProps) {
             )}
           </div>
 
-          {/* Add Todo Form */}
+          {/* Add / Edit Todo Form */}
           <div className="bg-white rounded-2xl p-5 border border-[#767B91]">
             <h3 className="text-sm font-semibold text-[#003844] mb-3 flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#003844]" />
-              Add To-Do / Ad-hoc Appointment
+              {editingId ? (
+                <Pencil className="w-4 h-4 text-[#003844]" />
+              ) : (
+                <Plus className="w-4 h-4 text-[#003844]" />
+              )}
+              {editingId ? "Edit To-Do" : "Add To-Do / Ad-hoc Appointment"}
             </h3>
             <form onSubmit={handleAddTodo} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -488,12 +547,23 @@ export default function TodoModule({ data, onUpdate }: TodoModuleProps) {
                 />
               </div>
 
-              <button
-                type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#003844] hover:bg-[#003844] text-white font-medium text-sm transition-colors"
-              >
-                Add To-Do
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 rounded-xl bg-[#003844] hover:bg-[#003844] text-white font-medium text-sm transition-colors"
+                >
+                  {editingId ? "Save Changes" : "Add To-Do"}
+                </button>
+                {editingId && (
+                  <button
+                    type="button"
+                    onClick={handleCancelEdit}
+                    className="px-4 py-2.5 rounded-xl border border-[#767B91] text-[#003844] font-medium text-sm hover:bg-[#F7F0F0]"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
             </form>
           </div>
         </div>
