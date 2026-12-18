@@ -412,7 +412,7 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                     setSelectedDate(dayStr);
                     setDate(dayStr);
                   }}
-                  className={`min-h-[88px] p-1.5 rounded-xl border text-left flex flex-col transition-all ${
+                  className={`min-h-[115px] p-2 rounded-xl border text-left flex flex-col transition-all ${
                     isSelected
                       ? "border-[#003844] bg-[#767B91]/25 ring-1 ring-[#003844]"
                       : "border-[#767B91]/40 bg-[#F7F0F0]/30 hover:bg-[#F7F0F0]"
@@ -421,24 +421,19 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                   <span className="text-xs font-semibold text-[#003844] mb-1">
                     {dayNum}
                   </span>
-                  <div className="space-y-1 w-full overflow-hidden">
-                    {dayEvents.slice(0, 2).map((ev) => (
+                  <div className="space-y-1 w-full">
+                    {dayEvents.map((ev) => (
                       <div
                         key={ev.id}
-                        className={`text-[10px] px-1.5 py-0.5 rounded border truncate ${
+                        className={`text-[11px] leading-snug px-1.5 py-0.5 rounded border wrap-break-word ${
                           CATEGORY_CONFIG[ev.category].badgeClass
                         }`}
                       >
                         {ev.startTime ? `${ev.startTime} ` : ""}{ev.title}
                       </div>
                     ))}
-                    {dayEvents.length > 2 && (
-                      <div className="text-[10px] text-[#767B91] pl-1">
-                        +{dayEvents.length - 2} more
-                      </div>
-                    )}
                     {dayDeadlines.length > 0 && (
-                      <div className="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 truncate">
+                      <div className="text-[11px] leading-snug px-1.5 py-0.5 rounded bg-rose-100 text-rose-800">
                         📌 Due: {dayDeadlines.length}
                       </div>
                     )}

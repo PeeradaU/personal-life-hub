@@ -309,7 +309,7 @@ export default function TodoModule({ data, onUpdate }: TodoModuleProps) {
                 onClick={() =>
                   setSelectedDate(isSelected ? null : dayStr)
                 }
-                className={`min-h-[72px] p-1.5 rounded-xl border text-left flex flex-col transition-all ${
+                className={`min-h-[115px] p-2 rounded-xl border text-left flex flex-col transition-all ${
                   isSelected
                     ? "border-[#003844] bg-[#767B91]/25 ring-1 ring-[#003844]"
                     : "border-[#767B91]/40 bg-[#F7F0F0]/40 hover:bg-[#F7F0F0]"
@@ -318,19 +318,19 @@ export default function TodoModule({ data, onUpdate }: TodoModuleProps) {
                 <span className="text-xs font-semibold text-[#003844] mb-1">
                   {dayNum}
                 </span>
-                <div className="space-y-1 w-full overflow-hidden">
-                  {dayDeadlines.slice(0, 2).map((td) => (
+                <div className="space-y-1 w-full">
+                  {dayDeadlines.map((td) => (
                     <div
                       key={`dl-${td.id}`}
-                      className="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 truncate"
+                      className="text-[11px] leading-snug px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 wrap-break-word"
                     >
                       📌 Due: {td.title}
                     </div>
                   ))}
-                  {dayDoDates.slice(0, 2).map((td) => (
+                  {dayDoDates.map((td) => (
                     <div
                       key={`do-${td.id}`}
-                      className="text-[10px] px-1.5 py-0.5 rounded bg-[#767B91]/40 text-[#003844] truncate"
+                      className="text-[11px] leading-snug px-1.5 py-0.5 rounded bg-[#767B91]/40 text-[#003844] wrap-break-word"
                     >
                       📝 Do: {td.title}
                     </div>
