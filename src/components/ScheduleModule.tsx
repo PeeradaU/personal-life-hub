@@ -211,6 +211,27 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
     setIsRecurring(false);
   };
 
+  const handleDeleteSeries = () => {
+    if (!editingId) return;
+    const count = data.events.filter(
+      (ev) => ev.title === origTitle && ev.category === origCategory
+    ).length;
+    if (
+      !confirm(
+        `Delete all ${count} events titled "${origTitle}" in this category?`
+      )
+    ) {
+      return;
+    }
+    onUpdate({
+      ...data,
+      events: data.events.filter(
+        (ev) => !(ev.title === origTitle && ev.category === origCategory)
+      ),
+    });
+    handleCancelEdit();
+  };
+
   const handleCancelEdit = () => {
     setEditingId(null);
     setTitle("");
@@ -903,13 +924,23 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
                   {editingId ? "Save Changes" : "Add to Schedule"}
                 </button>
                 {editingId && (
-                  <button
-                    type="button"
-                    onClick={handleCancelEdit}
-                    className="px-4 py-2.5 rounded-xl border border-[#767B91] text-[#003844] font-medium text-sm hover:bg-[#F7F0F0]"
-                  >
-                    Cancel
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleDeleteSeries}
+                      className="px-3 py-2.5 rounded-xl bg-[#6B2737] text-white font-medium text-xs hover:opacity-90"
+                      title="Delete all events with this title & category"
+                    >
+                      Delete Series
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCancelEdit}
+                      className="px-3 py-2.5 rounded-xl border border-[#767B91] text-[#003844] font-medium text-sm hover:bg-[#F7F0F0]"
+                    >
+                      Cancel
+                    </button>
+                  </>
                 )}
               </div>
             </form>
