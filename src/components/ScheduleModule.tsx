@@ -372,23 +372,35 @@ export default function ScheduleModule({ data, onUpdate }: ScheduleModuleProps) 
 
     const parsedAmount = parseFloat(linkAmount);
     if (linkFinance && !isNaN(parsedAmount) && parsedAmount > 0) {
-      const createdTx: Transaction[] = newEvents.map((ev, i) => ({
-        id: `tx-ev-${Date.now()}-${i}`,
-        date: ev.date,
-        type: "income",
-        amount: parsedAmount,
-        accountId: linkAccountId,
-        mainCategory: "Side Hustle & Teaching",
-        category: "Tutoring / Teaching",
-        note: `${ev.title}${ev.people !== "-" ? ` (${ev.people})` : ""}`,
-      }));
-      const totalAdded = parsedAmount * newEvents.length;
-      nextTransactions = [...createdTx, ...nextTransactions];
-      nextAccounts = nextAccounts.map((acc) =>
-        acc.id === linkAccountId
-          ? { ...acc, balance: acc.balance + totalAdded }
-          : acc
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const nowTimeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const finishedEvents = newEvents.filter(
+        (ev) =>
+          ev.date < todayStr ||
+          (ev.date === todayStr && (!ev.endTime || ev.endTime <= nowTimeStr))
       );
+
+      if (finishedEvents.length > 0) {
+        const createdTx: Transaction[] = finishedEvents.map((ev, i) => ({
+          id: `tx-ev-${Date.now()}-${i}`,
+          date: ev.date,
+          type: "income",
+          amount: parsedAmount,
+          accountId: linkAccountId,
+          mainCategory: "Side Hustle & Teaching",
+          category: "Tutoring / Teaching",
+          note: `${ev.title}${ev.people !== "-" ? ` (${ev.people})` : ""}`,
+        }));
+        const totalAdded = parsedAmount * finishedEvents.length;
+        nextTransactions = [...createdTx, ...nextTransactions];
+        nextAccounts = nextAccounts.map((acc) =>
+          acc.id === linkAccountId
+            ? { ...acc, balance: acc.balance + totalAdded }
+            : acc
+        );
+      }
     }
 
     onUpdate({
